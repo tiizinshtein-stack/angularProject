@@ -1,1 +1,70 @@
-<p>register works!</p>
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+  <div>
+    <label for="firstName">שם פרטי:</label>
+    @let first = registerForm.controls.firstName;
+    @if ((first.touched || first.dirty) && first.errors) {
+      @if (first.errors['required']) { <p>יש להזין שם פרטי</p> }
+      @else if (first.errors['minlength']) { <p>שם פרטי חייב להכיל לפחות 2 תווים</p> }
+    }
+    <input id="firstName" type="text" formControlName="firstName" />
+  </div>
+
+  <div>
+    <label for="lastName">שם משפחה:</label>
+    @let last = registerForm.controls.lastName;
+    @if ((last.touched || last.dirty) && last.errors) {
+      @if (last.errors['required']) { <p>יש להזין שם משפחה</p> }
+      @else if (last.errors['minlength']) { <p>שם משפחה חייב להכיל לפחות 2 תווים</p> }
+    }
+    <input id="lastName" type="text" formControlName="lastName" />
+  </div>
+
+  <div>
+    <label for="username">שם משתמש:</label>
+    @let user = registerForm.controls.username;
+    @if ((user.touched || user.dirty) && user.errors) {
+      @if (user.errors['required']) { <p>יש להזין שם משתמש</p> }
+      @else if (user.errors['minlength']) { <p>שם משתמש חייב להכיל לפחות 3 תווים</p> }
+      @else if (user.errors['usernameExists']) { <p>שם המשתמש כבר קיים במערכת</p> }
+    }
+    <input id="username" type="text" formControlName="username" />
+  </div>
+
+  <div>
+    <label for="phoneNumber">מספר טלפון:</label>
+    @let phone = registerForm.controls.phoneNumber;
+    @if ((phone.touched || phone.dirty) && phone.errors) {
+      @if (phone.errors['required']) { <p>יש להזין מספר טלפון</p> }
+      @else if (phone.errors['invalidPhoneNumber']) { <p>מספר טלפון לא תקין (צריך להתחיל ב-0 ולהכיל 9 או 10 ספרות)</p> }
+      @else if (phone.errors['phoneNumberExists']) { <p>מספר הטלפון כבר רשום במערכת</p> }
+    }
+    <input id="phoneNumber" type="tel" formControlName="phoneNumber" />
+  </div>
+
+  <div>
+    <label for="email">אימייל:</label>
+    @let mail = registerForm.controls.email;
+    @if ((mail.touched || mail.dirty) && mail.errors) {
+      @if (mail.errors['required']) { <p>יש להזין אימייל</p> }
+      @else if (mail.errors['email']) { <p>כתובת האימייל אינה תקינה</p> }
+    }
+    <input id="email" type="email" formControlName="email" />
+  </div>
+
+  <div>
+    <label for="idNumber">תעודת זהות:</label>
+    @let id = registerForm.controls.idNumber;
+    @if ((id.touched || id.dirty) && id.errors) {
+      @if (id.errors['required']) { <p>יש להזין תעודת זהות</p> }
+      @else if (id.errors['pattern']) { <p>תעודת זהות חייבת להכיל 9 ספרות בדיוק</p> }
+    }
+    <input id="idNumber" type="text" formControlName="idNumber" />
+  </div>
+
+  @if (error()) {
+    <p>{{ error() }}</p>
+  }
+
+  <button type="submit">הרשמה</button>
+</form>

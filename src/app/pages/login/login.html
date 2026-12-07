@@ -1,1 +1,15 @@
-<p>login works!</p>
+<form (ngSubmit)="onSubmit()">
+    <div>
+        <label for="username">שם משתמש:</label>
+        <input type="text" id="username" name="username" [(ngModel)]="username" />
+    </div>
+    <div>
+        <label for="phoneNumber">מספר טלפון:</label>
+        <input type="tel" id="phoneNumber" name="phoneNumber" [(ngModel)]="phoneNumber" />
+    </div>
+    <div>
+        @if (error()){<p>{{error()}}</p>}
+    </div>
+    <button type="submit">התחבר</button>
+    <p>אין לך חשבון? <a routerLink="/register">צור חשבון חדש</a></p>
+</form>

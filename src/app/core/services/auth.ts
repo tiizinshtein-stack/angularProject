@@ -7,6 +7,7 @@ const CURRENT_KEY = 'currentUser';
 @Service()
 export class Auth {
     currentUser = signal<User | null>(this.readCurrentUser());
+    
     register(user: User): boolean {
         const users = this.readUsers();
         const existingUser = users.find((u) => u.idNumber === user.idNumber || u.username === user.username || u.phoneNumber === user.phoneNumber);
@@ -37,6 +38,14 @@ export class Auth {
 
     isLoggedIn(): boolean {
         return this.currentUser() !== null;
+    }
+
+    usernameExists(username: string): boolean {
+        return this.readUsers().some((u) => u.username === username);
+    }
+
+    phoneNumberExists(phoneNumber: string): boolean {
+        return this.readUsers().some((u) => u.phoneNumber === phoneNumber);
     }
 
     private readUsers(): User[] {
