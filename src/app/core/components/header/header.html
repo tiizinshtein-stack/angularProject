@@ -1,1 +1,22 @@
-<p>header works!</p>
+<header>
+  <a class="logo" routerLink="/home">משחקי זיכרון</a>
+
+  <nav>
+    <a routerLink="/home" routerLinkActive="active">בית</a>
+    <a routerLink="/memory-game/setup" routerLinkActive="active">משחק זיכרון</a>
+    @if (currentUser()) {
+      <a routerLink="/history-games" routerLinkActive="active">היסטוריית משחקים</a>
+      <a routerLink="/profile" routerLinkActive="active">פרופיל</a>
+    }
+  </nav>
+
+  <div class="user-area">
+    @if (currentUser(); as user) {
+      <span>שלום, {{ user.firstName }}</span>
+      <button type="button" (click)="logout()">התנתק</button>
+    } @else {
+      <a routerLink="/login">התחברות</a>
+      <a routerLink="/register">הרשמה</a>
+    }
+  </div>
+</header>

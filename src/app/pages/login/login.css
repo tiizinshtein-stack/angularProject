@@ -1,0 +1,15 @@
+.login {
+  max-width: 360px;
+  margin: 32px auto;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.error {
+  color: #b00020;
+}

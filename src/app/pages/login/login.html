@@ -1,15 +1,18 @@
-<form (ngSubmit)="onSubmit()">
-    <div>
-        <label for="username">שם משתמש:</label>
-        <input type="text" id="username" name="username" [(ngModel)]="username" />
-    </div>
-    <div>
-        <label for="phoneNumber">מספר טלפון:</label>
-        <input type="tel" id="phoneNumber" name="phoneNumber" [(ngModel)]="phoneNumber" />
-    </div>
-    <div>
-        @if (error()){<p>{{error()}}</p>}
-    </div>
-    <button type="submit">התחבר</button>
-    <p>אין לך חשבון? <a routerLink="/register">צור חשבון חדש</a></p>
-</form>
+<section class="login">
+    <h1>התחברות</h1>
+    <form (ngSubmit)="onSubmit()">
+        <div class="field">
+            <label for="username">שם משתמש:</label>
+            <input type="text" id="username" name="username" autocomplete="username" [(ngModel)]="username" />
+        </div>
+        <div class="field">
+            <label for="phoneNumber">מספר טלפון:</label>
+            <input type="tel" id="phoneNumber" name="phoneNumber" autocomplete="tel" [(ngModel)]="phoneNumber" />
+        </div>
+        @if (error()) {
+            <p class="error" role="alert">{{ error() }}</p>
+        }
+        <button type="submit">התחבר</button>
+        <p>אין לך חשבון? <a routerLink="/register">צור חשבון חדש</a></p>
+    </form>
+</section>

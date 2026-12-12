@@ -1,0 +1,20 @@
+.fail-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.points {
+  font-weight: bold;
+}
+
+.retry {
+  padding: 8px 20px;
+  border-radius: 8px;
+  background: #444;
+  color: #fff;
+  text-decoration: none;
+}
