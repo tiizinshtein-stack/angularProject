@@ -1,0 +1,186 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="מערכת תורים וההודאות" id="HzEr4Z9WZnonu5BGtqfl">
+    <mxGraphModel dx="1517" dy="1067" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-97" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="" vertex="1">
+          <mxGeometry height="340" width="690" x="110" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-48" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="" vertex="1">
+          <mxGeometry height="180" width="690" x="80" y="444" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="" vertex="1">
+          <mxGeometry height="180" width="690" x="80" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-7" edge="1" parent="1" source="nBqwaPKT_FfeKle-Cd2C-1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="מערכת קופה" vertex="1">
+          <mxGeometry height="78" width="85" x="80" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-5" edge="1" parent="1" source="nBqwaPKT_FfeKle-Cd2C-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="nBqwaPKT_FfeKle-Cd2C-4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-2" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#7AA116;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.bucket;labelPerimeter=1;" value="אפליקצית המשתמש" vertex="1">
+          <mxGeometry height="78" width="75" x="242" y="81" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-9" edge="1" parent="1" source="nBqwaPKT_FfeKle-Cd2C-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="nBqwaPKT_FfeKle-Cd2C-8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-4" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;labelPerimeter=1;" value="API GATEWAY&lt;div&gt;אימות משתמשים&lt;/div&gt;" vertex="1">
+          <mxGeometry height="78" width="78" x="171" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-11" edge="1" parent="1" source="nBqwaPKT_FfeKle-Cd2C-8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="nBqwaPKT_FfeKle-Cd2C-10" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-8" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;labelPerimeter=1;" value="LAMBDA&lt;div&gt;לוגיקה להכנסת הנתונים&lt;/div&gt;" vertex="1">
+          <mxGeometry height="78" width="78" x="393" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-27" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="679" y="488" as="sourcePoint" />
+            <mxPoint x="679" y="488" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-93" edge="1" parent="1" source="nBqwaPKT_FfeKle-Cd2C-10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="nBqwaPKT_FfeKle-Cd2C-80" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-94" edge="1" parent="1" source="nBqwaPKT_FfeKle-Cd2C-10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="nBqwaPKT_FfeKle-Cd2C-80" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-10" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;labelPerimeter=1;" value="DYNAMO DB&lt;div&gt;לאחסון ושמירת התורים&lt;/div&gt;" vertex="1">
+          <mxGeometry height="78" width="78" x="640" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-14" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;innerLoopWaypoints=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="750" y="370" as="sourcePoint" />
+            <mxPoint x="750" y="390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-15" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;innerLoopWaypoints=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="750" y="370" as="sourcePoint" />
+            <mxPoint x="750" y="390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-16" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;innerLoopWaypoints=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="750" y="370" as="sourcePoint" />
+            <mxPoint x="750" y="390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-18" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=14;fontColor=#1B1F24;fontStyle=1" value="קביעת התורים" vertex="1">
+          <mxGeometry height="30" width="95" x="629.5" y="251" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-22" edge="1" parent="1" source="nBqwaPKT_FfeKle-Cd2C-20" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="nBqwaPKT_FfeKle-Cd2C-21" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-62" edge="1" parent="1" source="nBqwaPKT_FfeKle-Cd2C-20" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;flowAnimation=0;dashed=1;" target="nBqwaPKT_FfeKle-Cd2C-61" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-20" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sqs;labelPerimeter=1;" value="SQS&lt;div&gt;תור לשליחת ההודאות למשתמשים&lt;/div&gt;" vertex="1">
+          <mxGeometry height="78" width="78" x="171" y="751" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-47" edge="1" parent="1" source="nBqwaPKT_FfeKle-Cd2C-21" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="nBqwaPKT_FfeKle-Cd2C-46" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-92" edge="1" parent="1" source="nBqwaPKT_FfeKle-Cd2C-21" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="nBqwaPKT_FfeKle-Cd2C-91" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-21" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;labelPerimeter=1;" value="LAMBDA&lt;div&gt;בדיקת סטטוס, בחירת ערוץ, ושליחה&lt;/div&gt;" vertex="1">
+          <mxGeometry height="78" width="78" x="386" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-29" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="640" y="527" as="sourcePoint" />
+            <mxPoint x="519.9999999999998" y="527.0999999999999" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-31" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="441.9999999999998" y="527.0999999999999" as="sourcePoint" />
+            <mxPoint x="249" y="527" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-34" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="nBqwaPKT_FfeKle-Cd2C-20" value="">
+          <mxGeometry relative="1" x="-0.5556" as="geometry">
+            <mxPoint x="210.00000000000023" y="602" as="sourcePoint" />
+            <mxPoint x="310" y="610" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-37" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.eventbridge;" value="EventBridge Scheduler&lt;br&gt;הפעלה יומית" vertex="1">
+          <mxGeometry height="75" width="75" x="167" y="488" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-69" edge="1" parent="1" source="nBqwaPKT_FfeKle-Cd2C-46" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="nBqwaPKT_FfeKle-Cd2C-68" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-46" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sns;labelPerimeter=1;" value="SNS&lt;div&gt;שליחת הדיווירים&lt;/div&gt;" vertex="1">
+          <mxGeometry height="78" width="78" x="546" y="751" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-51" edge="1" parent="1" source="nBqwaPKT_FfeKle-Cd2C-80" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="nBqwaPKT_FfeKle-Cd2C-56" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="679" y="404" as="sourcePoint" />
+            <mxPoint x="679.0000000000005" y="488" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-52" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=14;fontColor=#1B1F24;fontStyle=1" value="שליחת התזכורות" vertex="1">
+          <mxGeometry height="30" width="105" x="665" y="721" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-56" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.kinesis_data_streams;labelPerimeter=1;" value="STREAMS&lt;div&gt;מזהה כל יצירה שינוי או ביטול&lt;/div&gt;" vertex="1">
+          <mxGeometry height="75" width="75" x="640" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-57" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;labelPerimeter=1;" value="לניהול התזמונים" vertex="1">
+          <mxGeometry height="78" width="78" x="450" y="488" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-61" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sqs;labelPerimeter=1;" value="&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;DLQ&amp;nbsp;&lt;/span&gt;&lt;div style=&quot;color: rgb(0, 0, 0);&quot;&gt;במידה והשליחה לא צלחה&lt;/div&gt;" vertex="1">
+          <mxGeometry height="78" width="78" x="171" y="918" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-68" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3D;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.user;labelPerimeter=1;" value="USER&lt;div&gt;מטופל&lt;/div&gt;" vertex="1">
+          <mxGeometry height="78" width="78" x="692" y="829" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-70" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.simple_email_service;" value="SES&lt;div&gt;דואר אלקטרוני&lt;/div&gt;" vertex="1">
+          <mxGeometry height="75" width="75" x="562" y="918" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-74" edge="1" parent="1" source="nBqwaPKT_FfeKle-Cd2C-21" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" target="nBqwaPKT_FfeKle-Cd2C-70" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.3088" as="geometry">
+            <Array as="points">
+              <mxPoint x="464" y="890" />
+              <mxPoint x="530" y="890" />
+              <mxPoint x="530" y="955.5" />
+            </Array>
+            <mxPoint x="470" y="670" as="sourcePoint" />
+            <mxPoint x="560" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-79" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=none;endFill=0;endSize=7;startArrow=classic;startFill=1;" target="nBqwaPKT_FfeKle-Cd2C-70" value="">
+          <mxGeometry relative="1" x="0.0739" as="geometry">
+            <Array as="points">
+              <mxPoint x="660" y="870" />
+              <mxPoint x="660" y="955.5" />
+            </Array>
+            <mxPoint x="680" y="870" as="sourcePoint" />
+            <mxPoint x="742" y="948" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-81" edge="1" parent="1" source="nBqwaPKT_FfeKle-Cd2C-10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="nBqwaPKT_FfeKle-Cd2C-80" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="679" y="404" as="sourcePoint" />
+            <mxPoint x="682" y="482" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-80" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=14;fontColor=#1B1F24;fontStyle=1" value="תזמון התזכורת" vertex="1">
+          <mxGeometry height="30" width="95" x="650" y="452" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-95" edge="1" parent="1" source="nBqwaPKT_FfeKle-Cd2C-91" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="nBqwaPKT_FfeKle-Cd2C-21" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nBqwaPKT_FfeKle-Cd2C-91" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;labelPerimeter=1;" value="&lt;span style=&quot;color: rgb(35, 47, 62); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: nowrap; background-color: rgb(241, 243, 244); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;&quot;&gt;DYNAMO DB&lt;/span&gt;&lt;div style=&quot;forced-color-adjust: none; color: rgb(35, 47, 62); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: nowrap; background-color: rgb(241, 243, 244); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;&quot;&gt;לאחסון ושמירת התורים&lt;/div&gt;" vertex="1">
+          <mxGeometry height="78" width="78" x="386" y="913" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

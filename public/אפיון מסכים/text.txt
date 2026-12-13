@@ -1,0 +1,123 @@
+אני יסביר מה אני רוצה שיקרה במשחק ואתה תגיד לי מה צריך להיות כתוב בכל עמוד.
+יהיה מוצג לוח של כרטיסים הפןכים בכמות התואמת לרמה. המשתמש יחלץ על כרטיס ובאנימציה הכרטיס יתהפך, ואז המשתמש ילחץ על כל כרטיס אחר, ואם פתוחים שתי זוגות - השירות יבצע בדיקה: אם הם זוגהם ישארו פתוחים, אם אינם זוג קיימות 3 אופציות שהם יסגרו: 1: עברה שניה מפתיחת הכרטיס השני, 2: המשתמש לחץ על קלף אחר, 3 המתמש ללחץ על אחד מהקלפים הנבחרים.
+הכרטיסים הפתוחים הלא תואמים יסגרו באנימציה של הפיכת כרטיס
+
+תקרא את כל הפרויקט ולפי זה תענה
+Show more
+אקרא את שאר הקבצים הרלוונטיים בפרויקט.
+
+Glob "**/*.{ts,html}" (in src\app)
+74 files
+Read score.ts
+src\app\memoryGame\services
+Read win.model.ts
+src\app\memoryGame\models
+Read symbols.ts
+src\app\memoryGame\data
+lines 1-40
+Read game-time-pipe.ts
+src\app\memoryGame\pipes
+Read player-setting.ts
+src\app\core\services
+Read setup-guard.ts
+src\app\core\guards
+Read app.routes.ts
+src\app
+Read memory-setup.ts
+src\app\memoryGame\pages\memory-setup
+Read memory-result.ts
+src\app\memoryGame\pages\memory-result
+Read scores.ts
+src\app\memoryGame\pages\scores
+Read memory-fail.ts
+src\app\memoryGame\pages\memory-fail
+Read memory-game.ts
+src\app\pages\home\games\memory-game
+Glob "**/*" (in docs)
+1 file
+Read memory-fail.html
+src\app\memoryGame\pages\memory-fail
+Read auth.ts
+src\app\core\services
+Read game-development-plan.md
+docs
+קראתי את הקבצים של המשחק והעמודים. לפי התיאור שלך, יש שני תיקונים בדברים שאמרתי קודם.
+
+סינון לחיצות ברכיב הכרטיס: הרכיב לא יסנן לחיצה על כרטיס פתוח. לפי אפשרות 3 המשתמש לוחץ על כרטיס פתוח כדי לסגור, ולכן הרכיב חייב לדווח על כל לחיצה.
+נעילה: locked והקלט disabled מיותרים. לפי התיאור אין זמן שבו חוסמים לחיצות, כי כל לחיצה מקבלת משמעות.
+1. השירות memory-game.ts
+זה העמוד העיקרי לשינוי. כרגע כש-pick1 ו-pick2 קיימים, הפונקציה pickCard עושה return, כך שאפשרויות 2 ו-3 לא קיימות. צריך:
+
+
+public pickCard = (cardId: number) => {
+    if (this.status() !== 'playing') return;
+    const clicked = this.board().find(c => c.id === cardId);
+    if (!clicked || clicked.isMatched) return;
+
+    // יש שני קלפים פתוחים שלא תואמים
+    if (this.pick1 && this.pick2) {
+        const wasSelected = cardId === this.pick1.id || cardId === this.pick2.id;
+        this.closeMismatch();
+        if (wasSelected) return;   // אפשרות 3: רק סוגרים
+        // אפשרות 2: ממשיכים ופותחים את הקלף החדש כ-pick1
+    }
+    if (clicked.id === this.pick1?.id) return;
+
+    // ... שאר הפונקציה כמו היום (setFlipped, בדיקת התאמה)
+    // באי-התאמה (אפשרות 1):
+    // this.mismatchTimer = setTimeout(() => this.closeMismatch(), MISMATCH_DELAY_MS);
+}
+
+private closeMismatch = () => {
+    if (this.mismatchTimer) {
+        clearTimeout(this.mismatchTimer);
+        this.mismatchTimer = null;
+    }
+    if (this.pick1 && this.pick2) {
+        this.setFlipped([this.pick1.id, this.pick2.id], false);
+    }
+    this.pick1 = null;
+    this.pick2 = null;
+}
+דברים נוספים בשירות:
+
+ניקוי ביציאה: צריך פונקציה ציבורית, למשל leaveGame(), שקוראת ל-stopTimer() ומאפסת status. עכשיו הפונקציה stopTimer פרטית, ואם המשתמש עוזב את הלוח באמצע משחק הטיימר ממשיך ויגרום לניווט ל-fail.
+ניווט בסיום: ב-finishGame('won') יש ניווט מיידי, והסיבוב של הקלף האחרון נקטע. כדאי setTimeout של כ-600 מילישניות לפני navigate.
+נתוני הניצחון: currentWin פרטי, ולכן עמוד התוצאות לא יכול לקרוא אותו. צריך לחשוף אותו כ-signal ולקרוא ל-Score (הערה בשורה 171).
+בחירת הזוגות: createBoard לוקח תמיד את numCards הראשונים מ-BASE_CARD_ARR, כלומר באותה רמה יוצאים תמיד אותם סמלים. אם תרצי גיוון, אפשר לבחור numPairs זוגות אקראיים לפני הערבוב.
+2. רכיב הכרטיס memory-card.ts
+קלט: card = input.required<MemoryCardModel>().
+פלט: cardClick = output<number>(), שפולט את card().id בכל לחיצה, בלי תנאים. הסינון נעשה בשירות.
+תבנית: button עם [class.flipped]="card().isFlipped || card().isMatched", [class.matched]="card().isMatched" ו-aria-label.
+פנים הכרטיס: <img [src]="card().imageUrl" [alt]="card().description">.
+גב הכרטיס: BACK_CARD_ICON מ-game-config.ts.
+אנימציה (CSS בלבד): transform: rotateY(180deg) על .flipped, עם transition של כ-400ms ו-backface-visibility: hidden. אותו transition מפעיל גם את הסגירה, כי הסגירה היא רק הסרת המחלקה flipped.
+אורך האנימציה: השנייה מהפתיחה של הכרטיס השני כוללת את זמן ההיפוך שלו. עם 400ms המשתמש רואה את הכרטיס כ-600ms, ואם זה קצר אפשר להעלות את MISMATCH_DELAY_MS.
+3. הלוח memory-board.ts
+הזרקה: game = inject(MemoryGame).
+תבנית: @for (card of game.board(); track card.id) עם <app-memory-card [card]="card" (cardClick)="game.pickCard($event)">.
+ה-track card.id חיוני: בלעדיו האלמנטים נוצרים מחדש ואין אנימציית סגירה.
+השירות מעדכן באופן אימוטבילי, ולכן הכרטיס מקבל אובייקט חדש בכל שינוי. זה תקין.
+גריד: מספר העמודות לפי גודל הלוח, למשל --cols ב-CSS. 12 כרטיסים ברמה 1, 24 ברמה 2, 40 ברמה 3.
+תצוגה: timeLeft דרך הפייפ gameTime ו-points. הפייפ ב-game-time-pipe.ts כרגע מחזיר null, וצריך לממש אותו לפורמט mm:ss.
+רענון: אם game.board().length === 0, מנווטים ל-setup. אפשר לעשות זאת ב-setupGuard על הנתיב play, והוא היום מחזיר true תמיד.
+יציאה: ngOnDestroy קורא ל-game.leaveGame().
+4. הגדרות memory-setup.ts
+שלושה כפתורי רמה (1, 2, 3), עם מספר הזוגות והזמן מתוך LEVELS.
+לחיצה קוראת ל-game.createGame(level) ואז router.navigate(['/memory-game/play']). createGame לא מנווט.
+מומלץ authGuard על כל memory-game, כי finishGame שומר userId מ-currentUser, ובלי משתמש מקבלים 0.
+אם רוצים כפתור "שחק שוב באותה רמה", שומרים את הרמה ב-PlayerSetting, שכרגע ריק. אחרת אפשר להסתדר בלעדיו.
+5. תוצאות memory-result.ts
+מציג את נתוני הניצחון (נקודות, זמן, רמה) מתוך ה-signal שנחשף בשירות.
+כפתורים: משחק חדש (/memory-game/setup) וטבלת שיאים (/memory-game/score).
+6. כשלון memory-fail.html
+כבר מוכן. אין צורך בשינוי.
+
+7. שיאים, היסטוריה ופרופיל
+Score ב-score.ts: add(win), getAll(), getByUser(userId) ו-getTop(n) מעל localStorage, באותו דפוס של Auth.
+scores: טבלה מתוך getTop.
+history ו-profile: מתוך getByUser.
+הערות על מה שמצאתי
+שגיאת קומפילציה ב-symbols.ts:1: הוא מייבא MemoryCard, והמודל מייצא MemoryCardModel. צריך לתקן את הייבוא ואת הטיפוס.
+המסמך game-development-plan.md לא מעודכן: הוא מתאר מהלכים, locked ומודלים ישנים. כשיש סתירה, הקוד הנוכחי גובר.
+אם תרצי, אתחיל מהשירות ומרכיב הכרטיס, כי הם הבסיס לשאר העמודים.
