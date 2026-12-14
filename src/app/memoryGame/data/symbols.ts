@@ -1,4 +1,4 @@
-import { MemoryCard } from '../models/memory-card-model.model';
+import { MemoryCardModel } from '../models/memory-card-model.model';
 
 /** גב הקלף (מוצג כשהקלף הפוך). אינו חלק ממאגר הזוגות. */
 // export const CARD_BACK: MemoryCard = {
@@ -15,7 +15,7 @@ import { MemoryCard } from '../models/memory-card-model.model';
  * id = pairId * 10 + 1 או + 2. התמונות נמצאות ב-public/symbols/icons.
  * בתחילת משחק יש ליצור עותקים ({ ...card }) ולא לשנות את המאגר עצמו.
  */
-export const BASE_CARD_ARR: MemoryCard[] = [
+export const BASE_CARD_ARR: MemoryCardModel[] = [
     { id: 11, pairId: 1, imageUrl: 'symbols/icons/1.png', description: 'מטבע זהב', isFlipped: false, isMatched: false },
     { id: 12, pairId: 1, imageUrl: 'symbols/icons/1.png', description: 'מטבע זהב', isFlipped: false, isMatched: false },
     { id: 21, pairId: 2, imageUrl: 'symbols/icons/2.png', description: 'סביבון תכלת', isFlipped: false, isMatched: false },

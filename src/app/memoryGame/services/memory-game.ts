@@ -18,14 +18,12 @@ export class MemoryGame {
     private authService = inject(Auth);
     private currentLevel: levelNumber = 1;
     private timeLimit: number = 0;
-    private firstPickedId: number | null = null;
-    private pendingPair: [number, number] | null = null;
     private timer: ReturnType<typeof setInterval> | null = null;
-    private mismatchTimer: ReturnType<typeof setTimeout> | null = null;
     private pick1: MemoryCardModel | null = null;
     private pick2: MemoryCardModel | null = null;
     private currentWin: Win | null = null;
     private idGame: number = 0;
+    private timerCloseCards: ReturnType<typeof setTimeout> | null = null;
 
     private createBoard = (numPairs: number): MemoryCardModel[] => {
         const numCards: number = numPairs * 2;
@@ -63,13 +61,11 @@ export class MemoryGame {
         this.board.set(this.createBoard(config.numPairs));
         this.points.set(0);
         this.timeLeft.set(config.timeLimit);
-        this.firstPickedId = null;
-        this.pendingPair = null;
+        this.pick1 = null;
+        this.pick2 = null;
         this.status.set('playing');
         this.stopTimer();
         this.startTimer();
-        this.pick1 = null;
-        this.pick2 = null;
         this.idGame++;
 
     }
@@ -88,70 +84,99 @@ export class MemoryGame {
             clearInterval(this.timer);
             this.timer = null;
         }
-        if (this.mismatchTimer) {
-            clearTimeout(this.mismatchTimer);
-            this.mismatchTimer = null;
+        if (this.timerCloseCards) {
+            clearTimeout(this.timerCloseCards);
+            this.timerCloseCards = null;
         }
     }
 
-    private setFlipped = (ids: number[], isFlipped: boolean) => {
-        this.board.update((cards) =>
-            cards.map((card) => ids.includes(card.id) ? { ...card, isFlipped } : card)
-        );
-    }
-
-    public pickCard = (cardId: number) => {
-        if (this.status() !== 'playing') {
+    public clickCard = (cardId: number) => {
+        if (this.status() != 'playing') {
             return;
         }
+        const card = this.board().find((c) => c.id === cardId);
+        if (!card || card.isMatched) {
+            return;
+        }
+        //נלחץ על אחד הכרטיסים כאשר יש כבר 2 כרטיסים פתוחים
         if (this.pick1 && this.pick2) {
+            this.closeCards(this.pick1, this.pick2);
             return;
         }
-        const clicked = this.board().find((card) => card.id === cardId);
-        if (!clicked || clicked.isMatched || clicked.id === this.pick1?.id) {
-            return;
+        //נלחץ על כרטיס ראשון
+        if (this.pick1 === null) {
+            this.pick1 = card;
+            this.setFlipped(this.pick1, true)
         }
-
-        this.setFlipped([cardId], true);
-        if (!this.pick1) {
-            this.pick1 = clicked;
-        }
-        else if (!this.pick2) {
-            this.pick2 = clicked;
-        }
-        if (this.pick1 && this.pick2) {
+        //נלחץ על כרטיס שני
+        if (this.pick1 && !this.pick2) {
+            //נלחץ על אותו כרטיס
+            if (this.pick1.id === card.id) {
+                return;
+            }
+            this.pick2 = card;
+            this.setFlipped(this.pick2, true)
+            //בדיקה אם הכרטיסים תואמים
             if (this.checkMatch(this.pick1, this.pick2)) {
-                const matchedPairId: number = this.pick1.pairId;
-                this.board.update((cards) =>
-                    cards.map((card) =>
-                        card.pairId === matchedPairId ? { ...card, isMatched: true } : card
-                    )
-                );
+                this.setMatched(this.pick1, true);
+                this.setMatched(this.pick2, true);
                 this.points.set(this.calcPoints(this.timeLeft(), this.timeLimit));
                 this.pick1 = null;
                 this.pick2 = null;
-                if (this.board().every((card) => card.isMatched)) {
+                if (this.checkWin()) {
                     this.finishGame('won');
                 }
             }
+            // הכרטיסים לא תואמים
             else {
-                // Flip cards back after a short delay
-                const ids: number[] = [this.pick1.id, this.pick2.id];
-                this.mismatchTimer = setTimeout(() => {
-                    this.setFlipped(ids, false);
-                    this.pick1 = null;
-                    this.pick2 = null;
-                    this.mismatchTimer = null;
-                }, MISMATCH_DELAY_MS);
+                this.otomatCloseCards(this.pick1, this.pick2);
             }
         }
     }
 
-    private checkMatch = (cardId1: MemoryCardModel, cardId2: MemoryCardModel) => {
-        if (cardId1.pairId === cardId2.pairId) {
+    private setFlipped = (card: MemoryCardModel, change: boolean) => {
+        this.board.update((cards) =>
+            cards.map((c) =>
+                c.id === card.id ? { ...c, isFlipped: change } : c
+            )
+        );
+    }
+
+    private setMatched = (card: MemoryCardModel, change: boolean) => {
+        this.board.update((cards) =>
+            cards.map((c) =>
+                c.id === card.id ? { ...c, isMatched: change } : c
+            )
+        );
+    }
+
+    private checkMatch = (card1: MemoryCardModel, card2: MemoryCardModel) => {
+        if (card1.pairId === card2.pairId) {
             return true;
         }
         return false;
+    }
+
+    private checkWin = () => {
+        return this.board().every((card) => card.isMatched);
+
+    }
+
+    private otomatCloseCards = (card1: MemoryCardModel, card2: MemoryCardModel) => {
+        this.timerCloseCards = setTimeout(() => {
+            this.closeCards(card1, card2);
+        }, MISMATCH_DELAY_MS);
+    }
+
+    private closeCards = (card1: MemoryCardModel, card2: MemoryCardModel) => {
+        if (this.timerCloseCards) {
+            clearTimeout(this.timerCloseCards!);
+            this.timerCloseCards = null;
+        }
+        this.setFlipped(card1, false);
+        this.setFlipped(card2, false);
+        this.pick1 = null;
+        this.pick2 = null;
     }
 
     private finishGame = (result: 'won' | 'lost') => {
@@ -172,5 +197,17 @@ export class MemoryGame {
         }
         this.router.navigate([result === 'won' ? '/memory-game/results' : '/memory-game/fail']);
     }
+
+    public leaveGame = () => {
+    // רק באמצע משחק. אחרי ניצחון או הפסד אסור לאפס,
+    // כי עמודי התוצאות עדיין קוראים את המצב
+    if (this.status() !== 'playing') {
+        return;
+    }
+    this.stopTimer();
+    this.pick1 = null;
+    this.pick2 = null;
+    this.status.set('idle');
+}
 
 }
