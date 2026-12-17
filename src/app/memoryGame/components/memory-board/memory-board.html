@@ -1,0 +1,15 @@
+<section class="game">
+    <header class="game-header">
+        <h1 class="game-title">משחק הזיכרון</h1>
+        <div class="timer">
+            <span class="timer-label">Timer</span>
+            <span class="timer-value">{{ gameService.timeLeft() | timerGameTime }}</span>
+        </div>
+    </header>
+
+    <div class="memory-board" [style.--cols]="layout().cols" [style.--rows]="layout().rows">
+        @for (card of gameService.board(); track card.id; let i = $index) {
+            <app-memory-card [card]="card" [style.--i]="i" (clicked)="onCardClick($event)"></app-memory-card>
+        }
+    </div>
+</section>

@@ -4,8 +4,8 @@ import { LevelConfig, levelNumber } from '../models/level-config.model';
 /** הגדרות כל רמה, לפי מספר הרמה. */
 export const LEVELS: Record<levelNumber, LevelConfig> = {
     1: { level: 1, numPairs: 6, timeLimit: 30 },
-    2: { level: 2, numPairs: 12, timeLimit: 40 },
-    3: { level: 3, numPairs: 20, timeLimit: 50 },
+    2: { level: 2, numPairs: 12, timeLimit: 60 },
+    3: { level: 3, numPairs: 20, timeLimit: 120 },
 };
 
 export const POINTS_BY_THIRD = {

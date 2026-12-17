@@ -1,0 +1,98 @@
+/*
+  העיצוב לפי אפיון המסכים, שקף 7 (בחירת רמה).
+  המידות הומרו מהמצגת: שקף ברוחב 12192000 EMU שווה 1280px.
+
+  צבעים מהמצגת:
+    רקע המסך  #C1DAF2
+    כותרת     #F5B82E
+    כרטיס     #C8DEF4
+    טקסט בכרטיס  #FFFFFF
+    צל הכרטיס    #FF3399 בשקיפות 62.745%
+*/
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+  box-sizing: border-box;
+  background-color: #c1daf2;
+  direction: rtl;
+  padding: 24px 16px;
+}
+
+.setup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* כותרת: צהוב, 28pt (37px), מודגש */
+.setup-title {
+  margin: 0 0 clamp(24px, 4.4vw, 56px);
+  color: #f5b82e;
+  font-size: 37px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* שלושת כרטיסי הרמה בשורה אחת, ברווח של 42px, ומתחלקים לשורות במסך צר */
+.levels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 42px;
+}
+
+/*
+  כרטיס רמה: 240x218px, צבע תכלת, פינות מעוגלות (roundRect: 16.667% מהצלע הקצרה),
+  ולא מסגרת. הטקסט לבן, 18pt (24px), ממורכז אנכית ואופקית.
+*/
+.level-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 240px;
+  max-width: 100%;
+  aspect-ratio: 2290046 / 2079653;
+  padding: 0;
+  border: none;
+  border-radius: 36px;
+  background-color: #c8def4;
+  box-shadow: 0 2px 6px rgba(255, 51, 153, 0.62745);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 24px;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.level-card:hover {
+  transform: scale(1.05);
+}
+
+.level-card:focus-visible {
+  outline: 3px solid #f5b82e;
+  outline-offset: 4px;
+}
+
+.level-card p,
+.level-card h2 {
+  margin: 0;
+  font-size: inherit;
+}
+
+/* שם הרמה: מודגש ומסומן בקו תחתון, כמו במצגת */
+.level-name {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .level-card {
+    transition: none;
+  }
+}

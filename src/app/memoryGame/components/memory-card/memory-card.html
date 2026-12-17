@@ -1,0 +1,22 @@
+
+<button
+  type="button"
+  (click)="onCardClick()"
+  [class.flipped]="card().isFlipped"
+  [class.matched]="card().isMatched"
+  [attr.aria-label]="card().isFlipped || card().isMatched ? card().description : 'כרטיס סגור'"
+>
+  <!--
+    inner הוא האלמנט שמסתובב. בתוכו שתי פאות: back (גב הכרטיס) ו-front (התמונה).
+    שתי הפאות קיימות תמיד, כך שההיפוך עובד גם בפתיחה וגם בסגירה.
+    התמונה עצמה נכנסת ל-DOM רק כשהכרטיס פתוח (ראו showFront ב-ts).
+  -->
+  <span class="inner">
+    <span class="face back" aria-hidden="true">❔</span>
+    <span class="face front">
+      @if (showFront()) {
+        <img [src]="card().imageUrl" [alt]="card().description" />
+      }
+    </span>
+  </span>
+</button>

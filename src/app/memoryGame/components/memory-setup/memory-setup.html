@@ -1,0 +1,13 @@
+<section class="setup">
+    <h1 class="setup-title">משחק הזיכרון</h1>
+
+    <div class="levels">
+        @for (l of levels; track l.level) {
+            <button type="button" class="level-card" (click)="startGameWithLevel(l.level)">
+                <h2 class="level-name">רמה {{ l.level }}</h2>
+                <p>{{ l.numPairs }} זוגות</p>
+                <p>{{ l.timeLimit }} שניות</p>
+            </button>
+        }
+    </div>
+</section>

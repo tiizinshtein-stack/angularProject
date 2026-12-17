@@ -1,0 +1,88 @@
+/*
+  העיצוב לפי אפיון המסכים, שקף 6 (מסך המשחק).
+  המידות הומרו מהמצגת: שקף ברוחב 12192000 EMU שווה 1280px.
+
+  צבעים מהמצגת:
+    רקע המסך  #C1DAF2  (מלבן "site-header": הצבע tx2 בבהירות 75% ושקיפות 70% מעל לבן)
+    כותרת     #F5B82E
+    טיימר     #FFFFFF
+*/
+
+/*
+  המשחק ממלא בדיוק את השטח ש-main נותן לו, ולא גולש ממנו, ולכן אין גלילה.
+  flex: 1 ו-min-height: 0 מאפשרים לרכיב להתכווץ לגובה הפנוי.
+*/
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  background-color: #c1daf2;
+  direction: rtl;
+  padding: clamp(8px, 2vh, 24px) 0;
+}
+
+.game {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 85%;
+  max-width: 1088px;
+  margin: 0 auto;
+}
+
+/* שורת הכותרת: הכותרת מימין, הטיימר משמאל */
+.game-header {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: clamp(8px, 2vh, 24px);
+}
+
+/* כותרת המשחק: צהוב, 28pt (37px), מודגש. קטנה במסכים נמוכים */
+.game-title {
+  margin: 0;
+  color: #f5b82e;
+  font-size: clamp(22px, 4.5vh, 37px);
+  font-weight: 700;
+}
+
+/* הטיימר: טקסט לבן */
+.timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* התווית "Timer": 16pt (21px) */
+.timer-label {
+  font-size: clamp(14px, 2.6vh, 21px);
+}
+
+/* הספרות: 36pt (48px) */
+.timer-value {
+  font-size: clamp(28px, 6vh, 48px);
+  line-height: 1.1;
+}
+
+/*
+  הלוח ממלא את שאר הגובה.
+  מספר העמודות והשורות (--cols, --rows) מגיע מה-ts לפי כמות הכרטיסים.
+  1fr לשורות מחלק את הגובה הפנוי שווה בשווה, ולכן הכרטיסים תמיד נכנסים.
+  הרווחים כמו במצגת ברמה 1 (42px ו-47px), ומתכווצים ככל שיש יותר עמודות ושורות.
+*/
+.memory-board {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), 1fr);
+  grid-template-rows: repeat(var(--rows, 3), 1fr);
+  column-gap: calc(3.3vw * 4 / var(--cols, 4));
+  row-gap: calc(4.3vh * 3 / var(--rows, 3));
+}

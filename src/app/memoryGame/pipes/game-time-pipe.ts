@@ -1,10 +1,12 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'gameTime',
+  name: 'timerGameTime',
 })
-export class GameTimePipe implements PipeTransform {
-  transform(value: unknown, ...args: unknown[]): unknown {
-    return null;
+export class TimerGameTimePipe implements PipeTransform {
+  transform(value: number): string {
+    const minutes = Math.floor(value / 60);
+    const seconds = value % 60;
+    return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
   }
 }
